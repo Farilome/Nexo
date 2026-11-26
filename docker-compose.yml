@@ -1,0 +1,12 @@
+services:
+  nexo:
+    build: .
+    env_file: .env
+    environment:
+      NEXO_ENV: production
+    ports:
+      - "127.0.0.1:8000:8000"   # publica solo en local; expón a Internet mediante un proxy HTTPS
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped

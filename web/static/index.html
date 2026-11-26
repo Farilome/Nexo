@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>NEXO · Asistente</title>
+  <meta name="description" content="NEXO, tu asistente de IA conversacional.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/tema.js"></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="lateral" id="lateral" aria-label="Conversaciones">
+      <div class="lateral-cab">
+        <div class="marca"><span class="logo" aria-hidden="true">N</span><span class="nombre">NEXO</span></div>
+        <button type="button" class="btn icono solo-movil" id="btn-cerrar" aria-label="Cerrar menú">✕</button>
+      </div>
+      <button type="button" class="btn nueva" id="btn-nueva">+ Nueva conversación</button>
+      <input type="search" id="buscar" class="buscar" placeholder="Buscar conversaciones…" aria-label="Buscar conversaciones" autocomplete="off">
+      <nav class="lista" id="lista" aria-label="Historial de conversaciones"></nav>
+      <div class="lateral-pie">
+        <p class="estado" id="estado" role="status"><span class="punto" aria-hidden="true"></span><span id="estado-texto">Conectando…</span></p>
+      </div>
+    </aside>
+    <div class="velo" id="velo" hidden></div>
+
+    <section class="principal">
+      <header class="cabecera">
+        <button type="button" class="btn icono solo-movil" id="btn-menu" aria-label="Abrir menú de conversaciones" aria-controls="lateral" aria-expanded="false">☰</button>
+        <h1 id="titulo" class="titulo">Nueva conversación</h1>
+        <button type="button" class="btn icono" id="btn-tema" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema">◐</button>
+      </header>
+
+      <main id="chat" class="chat" role="log" aria-live="polite" aria-label="Conversación" tabindex="0"></main>
+      <button type="button" class="btn icono bajar" id="btn-bajar" aria-label="Ir al último mensaje" hidden>↓</button>
+
+      <form id="formulario" class="formulario" autocomplete="off">
+        <div class="caja">
+          <label for="entrada" class="solo-lectores">Mensaje</label>
+          <textarea id="entrada" rows="1" maxlength="4000" placeholder="Escribe un mensaje…" enterkeyhint="send"></textarea>
+          <button type="button" class="enviar parar" id="btn-parar" aria-label="Detener respuesta" hidden>■</button>
+          <button type="submit" class="enviar" id="btn-enviar" aria-label="Enviar mensaje">➤</button>
+        </div>
+        <p class="ayuda"><span>Enter envía · Shift+Enter nueva línea</span><span id="contador" aria-hidden="true"></span></p>
+      </form>
+    </section>
+  </div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
